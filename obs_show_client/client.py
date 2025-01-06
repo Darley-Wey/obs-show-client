@@ -2,7 +2,7 @@ import socket
 import threading
 from typing import Optional, Union
 
-from models import Packet, Unit, Route, Rectangle, Reset
+from .models import Packet, Unit, Route, Rectangle, Reset
 
 
 class ShowClient:

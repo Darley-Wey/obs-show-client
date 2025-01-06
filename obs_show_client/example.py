@@ -1,7 +1,8 @@
-from client import ShowClient
-from models import Unit, Route, Rectangle, Reset
-import time
 import math
+import time
+
+from obs_show_client import ShowClient
+from obs_show_client.models import Unit, Route, Rectangle, Reset
 
 
 def create_patrol_points(center_lat: float, center_lon: float, radius: float, points: int = 4) -> list:
