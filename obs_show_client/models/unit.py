@@ -5,8 +5,8 @@ from .base import Model
 
 class Unit(Model):
     uid: Union[str, int]  # 单位唯一标识
-    name: Optional[str] = None  # 单位名称
-    position: tuple[float, float] = (0.0, 0.0)  # 经纬度
+    name: str = ''  # 单位名称
+    position: tuple[float, float]  # 经纬度
     icon: str = "point"  # 图标
     side: str = "blue"  # 阵营与图标颜色，red/blue
     circle_size: float = Field(default=0)  # 圆形半径（米）
@@ -14,9 +14,16 @@ class Unit(Model):
     sector: Optional[tuple[float, float, float]] = None  # 扇形 [半径，起始角度，结束角度]
 
     @classmethod
-    def create(cls, uid: str) -> "Unit":
+    def create(cls) -> "Unit":
         """创建一个新的单位"""
-        return cls(uid=uid)
+        return cls(
+            uid=-1,
+            position=(0.0, 0.0),
+        )
+
+    def set_uid(self, value: Union[str, int]) -> "Unit":
+        self.uid = value
+        return self
 
     def set_name(self, value: str) -> "Unit":
         self.name = value
