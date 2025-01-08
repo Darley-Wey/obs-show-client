@@ -33,14 +33,13 @@ class ShowClient:
         self._texts: list[str] = []
         self._initialized = True
 
-    def _send_packet(self, packet: Optional[Packet] = None) -> None:
+    def _send_packet(self, packet: Packet) -> None:
         """发送数据包到服务器"""
         data = packet.model_dump_json(by_alias=True)
-        print(data)
         self._socket.sendto(data.encode(), self._address)
 
     def append_unit(self, unit: Union[Unit, list[Unit]]) -> 'ShowClient':
-        """添加多个单位"""
+        """添加单位带待发送列表"""
         if isinstance(unit, Unit):
             unit = [unit]
         self._units.extend(unit)
@@ -48,7 +47,7 @@ class ShowClient:
 
     def update_unit(self, unit: Optional[Union[Unit, list[Unit]]] = None) -> 'ShowClient':
         """更新单位
-        每次更新都会清空之前的单位信息
+        每次更新都会清空之前的单位，不再传递的uid视为死亡
         """
         if unit is not None:
             if isinstance(unit, Unit):
@@ -60,7 +59,7 @@ class ShowClient:
         return self
 
     def append_text(self, text: Union[str, list[str]]) -> 'ShowClient':
-        """添加文本"""
+        """添加文本到待发送列表"""
         if isinstance(text, str):
             text = [text]
         text = text.copy()
@@ -68,8 +67,9 @@ class ShowClient:
         return self
 
     def update_text(self, text: Optional[Union[str, list[str]]] = None) -> 'ShowClient':
-        """更新发送文本， 每次更新都会清空之前的文本信息"""
-        if text is not None:
+        """更新文本(左上角分排显示，可用于显示时间)
+        每次更新都会清空之前的文本信息"""
+        if text:
             if isinstance(text, str):
                 text = [text]
             self._texts = text
@@ -91,7 +91,7 @@ class ShowClient:
         return self
 
     def send_message(self, message: str) -> 'ShowClient':
-        """发送消息"""
+        """发送消息，永久显示在事件面板"""
         packet = Packet(message=message)
         self._send_packet(packet)
         return self
