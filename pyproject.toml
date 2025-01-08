@@ -1,6 +1,6 @@
 [project]
 name = "obs-show-client"
-version = "0.1.0"
+version = "0.1.1"
 description = "obs-show python client sdk"
 authors = [
     {name = "Darley",email = "darley.wey@gmail.com"}
