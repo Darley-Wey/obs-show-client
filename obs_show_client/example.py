@@ -75,6 +75,9 @@ def main():
     for i in range(len(patrol_points) * 3):  # 巡逻三圈
         time.sleep(1)  # 每秒更新一次
 
+        # 更新目标位置（简单的直线运动）
+        target.set_position(21.35 + i * 0.01, -157.83 - i * 0.01)
+
         # 更新巡逻机位置
         current_point = patrol_points[i % len(patrol_points)]
         next_point = patrol_points[(i + 1) % len(patrol_points)]
@@ -85,10 +88,7 @@ def main():
         course = math.degrees(math.atan2(dx, dy)) % 360
 
         patrol_aircraft.set_position(current_point[0], current_point[1]) \
-            .set_course(course)
-
-        # 更新目标位置（简单的直线运动）
-        target.set_position(21.35 + i * 0.01, -157.83 - i * 0.01)
+            .set_course(course).set_target_line(target.position[0], target.position[1])
 
         # 更新状态文本
         minutes = i // 60

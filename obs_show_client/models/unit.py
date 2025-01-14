@@ -12,6 +12,7 @@ class Unit(Model):
     circle_size: float = Field(default=0)  # 圆形半径（米）
     course: float = 0  # 航向
     sector: Optional[tuple[float, float, float]] = None  # 扇形 [半径，起始角度，结束角度]
+    target_line: Optional[tuple[float, float]] = None  # 目标线 [终点纬度，终点经度]
 
     @classmethod
     def create(cls) -> "Unit":
@@ -51,4 +52,8 @@ class Unit(Model):
 
     def set_sector(self, radius: float, start_angle: float, end_angle: float) -> "Unit":
         self.sector = (radius, start_angle, end_angle)
+        return self
+
+    def set_target_line(self, lat: float, lon: float) -> "Unit":
+        self.target_line = (lat, lon)
         return self
