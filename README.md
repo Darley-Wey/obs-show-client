@@ -1,18 +1,18 @@
 ## obs-show-client
-[obs-show](https://gitlab.inspir.work/tactics/tactics-tools/obs-show) python SDK，用于与 obs-show 进行 UDP 通信。
+[obs-show](https://github.com/Darley-Wey/obs-show) python SDK，用于与 obs-show 进行 UDP 通信。
 
 ![截图](screenshot.png)
 ### 使用方式
 #### 1. 安装 obs-show 桌面端
-从[releases](https://gitlab.inspir.work/tactics/tactics-tools/obs-show-client/-/releases)下载最新的安装包安装运行
+从[releases](https://github.com/Darley-Wey/obs-show/releases)下载最新的安装包安装运行
 
 #### 2. 安装 obs-show-client
 - 使用 pip 安装(替换 tag 为具体版本号)
     ```bash
-    pip install git+https://gitlab.inspir.work/tactics/tactics-tools/obs-show-client.git@tag
+    pip install git+https://github.com/Darley-Wey/obs-show-client.git@tag
     ```
 
-- 或从[releases](!https://gitlab.inspir.work/tactics/tactics-tools/obs-show-client/-/releases)下载whl包安装
+- 或从[releases](https://github.com/Darley-Wey/obs-show-client/releases)下载whl包安装
     ```bash
     pip install 包名.whl
     ```
